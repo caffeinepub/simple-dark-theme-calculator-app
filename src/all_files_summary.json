@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no methods or logic.",
+  "feature_evidence.json": "Feature evidence report listing two UI-related features with associated files, components, test IDs, and confidence levels.",
+  "frontend-file-summaries.txt": "Mapping of frontend file paths to brief descriptions summarizing each component’s purpose.",
+  "frontend/index.css": "Tailwind base styles defining OKLCH color tokens, dark mode variables, and global element styling.",
+  "frontend/index.html": "HTML entry mounting the React app with dark mode preset and module script loading.",
+  "frontend/src/App.tsx": "Main React layout rendering the CTA (with error boundary), calculator, and a footer attribution.",
+  "frontend/src/components/JoinTeamCTA.tsx": "WhatsApp‑styled CTA card with icon, title, and subtitle in a gradient container.",
+  "frontend/src/components/JoinTeamCTAErrorBoundary.tsx": "Error boundary that catches CTA render failures and displays a styled fallback message.",
+  "frontend/src/features/calculator/calcEngine.ts": "Pure calculation functions for arithmetic operations and formatting display output.",
+  "frontend/src/features/calculator/Calculator.tsx": "Stateful calculator UI handling input, operations, errors, and keyboard shortcuts.",
+  "frontend/src/features/calculator/components/CalculatorButton.tsx": "Reusable styled calculator button component supporting several visual variants.",
+  "frontend/src/features/calculator/useCalculatorKeyboard.ts": "Hook mapping keyboard events to calculator actions with default‑preventing behavior.",
+  "frontend/src/hooks/useActor.ts": "React hook creating and refreshing a backend actor based on Internet Identity authentication.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and provider for managing Internet Identity authentication using AuthClient, exposing identity state, login, logout, and status flags.",
+  "frontend/src/index.css": "Defines Tailwind base layers and CSS variables for light and dark themes, applying global layout and typography styles.",
+  "frontend/src/lib/utils.ts": "Exports a utility function that merges class names using clsx and tailwind-merge.",
+  "frontend/src/main.tsx": "Bootstraps the React app, wrapping it with React Query and the InternetIdentityProvider before rendering.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, themes, plugins, animations, and container settings.",
+  "project_state.json": "Describes project metadata, known issues, and feature requests related to ensuring a CTA appears in the Live view."
+}

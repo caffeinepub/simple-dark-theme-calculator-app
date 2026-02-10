@@ -1,0 +1,48 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Ensure JoinTeamCTA is visible on initial load in Live view with fallback indicator",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Adjust the app layout so JoinTeamCTA reliably appears above the calculator on initial load in Live view (desktop + mobile), matching local preview.",
+      "acceptanceCriteria": [
+        "When opening the deployed app via the platform Live view, the \"Join our team\" CTA is visible at the top of the screen above the calculator (same as local preview).",
+        "The CTA remains visible after refresh and on both desktop and mobile viewport widths.",
+        "No user interaction (taps/clicks) is required inside the app to make the CTA appear; it renders on initial load."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update the top-level layout/container styles to avoid vertical centering that can push the CTA out of view in constrained Live/iframe contexts (e.g., prefer top-aligned stacking, ensure appropriate padding/gap, and allow vertical scroll when content exceeds viewport). Ensure JoinTeamCTA remains the first rendered element above the calculator across responsive breakpoints."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "If needed to support consistent Live/iframe rendering, add minimal global base adjustments (e.g., ensure root/body allow full-height layouts and scrolling) without changing Shadcn UI files. Keep changes scoped to improving initial visibility of above-the-fold content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add an in-app error boundary fallback so a JoinTeamCTA render failure is clearly visible in Live deployments.",
+      "acceptanceCriteria": [
+        "If `JoinTeamCTA` throws during render, the app shows a clear English message indicating the CTA failed to load instead of silently omitting it.",
+        "Normal rendering path remains unchanged when no error occurs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/JoinTeamCTAErrorBoundary.tsx",
+          "operation": "create",
+          "description": "Create a small React error boundary component that wraps JoinTeamCTA and, on render error, displays a concise English fallback message (e.g., \"Join our team CTA failed to load.\") so missing CTA issues are detectable in Live deployments."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the JoinTeamCTA render with the new JoinTeamCTAErrorBoundary so that any render-time exception produces the user-visible English fallback while preserving the normal UI when no error occurs."
+        }
+      ]
+    }
+  ]
+}

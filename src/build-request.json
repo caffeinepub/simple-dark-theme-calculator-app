@@ -1,0 +1,56 @@
+{
+  "kind": "build_request",
+  "title": "Ensure JoinTeamCTA appears in Live view when tapped",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Fix the Live deployment/UI so that the WhatsApp-style \"Join our team\" CTA card (the `JoinTeamCTA` component rendered above the calculator) is visible when the user opens the app in the Live view (i.e., after tapping/clicking Live), matching what is shown in local preview.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ye aana chahiye live tap krne par"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When opening the deployed app via the platform Live view, the \"Join our team\" CTA is visible at the top of the screen above the calculator (same as local preview).",
+        "The CTA remains visible after refresh and on both desktop and mobile viewport widths.",
+        "No user interaction (taps/clicks) is required inside the app to make the CTA appear; it renders on initial load."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a simple, user-visible fallback/verification indicator in the UI if the CTA fails to render (e.g., an error boundary message in English) so missing CTA issues are detectable in Live deployments.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ye aana chahiye live tap krne par"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If `JoinTeamCTA` throws during render, the app shows a clear English message indicating the CTA failed to load instead of silently omitting it.",
+        "Normal rendering path remains unchanged when no error occurs."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under `frontend/src/components/ui` (Shadcn components are read-only).",
+    "Do not edit immutable hook files: `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`.",
+    "Backend remains single-actor in `backend/main.mo`; only add `migration.mo` if state schema changes are required."
+  ],
+  "nonGoals": [
+    "Do not add new product features unrelated to making the existing CTA reliably visible in Live view (e.g., no new calculator features).",
+    "Do not introduce a new in-app \"Live\" tab/button unless explicitly requested.",
+    "Do not implement third-party authentication beyond Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

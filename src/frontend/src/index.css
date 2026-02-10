@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(98% 0 0);
+    --foreground: oklch(15% 0 0);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(15% 0 0);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(15% 0 0);
+    --primary: oklch(45% 0.15 264);
+    --primary-foreground: oklch(98% 0 0);
+    --secondary: oklch(96% 0 0);
+    --secondary-foreground: oklch(15% 0 0);
+    --muted: oklch(96% 0 0);
+    --muted-foreground: oklch(45% 0 0);
+    --accent: oklch(96% 0 0);
+    --accent-foreground: oklch(15% 0 0);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(98% 0 0);
+    --border: oklch(90% 0 0);
+    --input: oklch(90% 0 0);
+    --ring: oklch(45% 0.15 264);
+    --radius: 0.5rem;
+    --whatsapp: oklch(55% 0.15 155);
+    --whatsapp-dark: oklch(45% 0.12 155);
+  }
+
+  .dark {
+    --background: oklch(15% 0 0);
+    --foreground: oklch(98% 0 0);
+    --card: oklch(18% 0 0);
+    --card-foreground: oklch(98% 0 0);
+    --popover: oklch(18% 0 0);
+    --popover-foreground: oklch(98% 0 0);
+    --primary: oklch(65% 0.15 264);
+    --primary-foreground: oklch(15% 0 0);
+    --secondary: oklch(25% 0 0);
+    --secondary-foreground: oklch(98% 0 0);
+    --muted: oklch(25% 0 0);
+    --muted-foreground: oklch(65% 0 0);
+    --accent: oklch(25% 0 0);
+    --accent-foreground: oklch(98% 0 0);
+    --destructive: oklch(60% 0.22 25);
+    --destructive-foreground: oklch(98% 0 0);
+    --border: oklch(25% 0 0);
+    --input: oklch(25% 0 0);
+    --ring: oklch(65% 0.15 264);
+    --whatsapp: oklch(60% 0.15 155);
+    --whatsapp-dark: oklch(50% 0.12 155);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html {
+    height: 100%;
+  }
+  body {
+    min-height: 100%;
+    overflow-y: auto;
+  }
+}

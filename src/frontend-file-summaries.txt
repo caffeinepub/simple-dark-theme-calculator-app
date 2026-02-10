@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main app component with top-aligned layout rendering JoinTeamCTA (wrapped in error boundary) above the calculator, includes footer with caffeine.ai attribution and dynamic year.",
+  "frontend/src/features/calculator/Calculator.tsx": "Calculator component managing state for display, operations, and error handling with full keyboard support and accessible markup without any aria-live attributes.",
+  "frontend/src/features/calculator/calcEngine.ts": "Pure calculation engine providing evaluate and formatDisplay functions with division-by-zero protection.",
+  "frontend/src/features/calculator/useCalculatorKeyboard.ts": "Custom hook that maps keyboard events (digits, operators, Enter, Escape) to calculator actions with proper event prevention.",
+  "frontend/src/features/calculator/components/CalculatorButton.tsx": "Reusable button component with variants (default, operator, equals, secondary) styled with WhatsApp-inspired green accents for operator and equals buttons.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge.",
+  "frontend/src/index.css": "Global styles with OKLCH color system including WhatsApp green tokens for both light and dark modes, with explicit html/body height and scroll settings to ensure proper rendering in iframe/Live contexts.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with WhatsApp color tokens, custom border radius values, shadows, and monospace font family for the calculator display.",
+  "frontend/index.html": "HTML entry point with dark class applied to html element to ensure dark theme is active before React mounts.",
+  "frontend/src/components/JoinTeamCTA.tsx": "WhatsApp-inspired CTA component with green gradient background, Users icon, and \"Join our team\" heading that renders consistently across all environments.",
+  "frontend/src/components/JoinTeamCTAErrorBoundary.tsx": "React error boundary component that catches JoinTeamCTA render failures and displays a user-friendly English fallback message with error icon."
+}

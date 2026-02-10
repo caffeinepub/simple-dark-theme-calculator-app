@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [
+    "Tapping the Live view/tab may not display the expected content/item."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-fix-the-live-deployment-ui-so-that-the-whatsapp-style-join-our-team-cta-card-the-jointeamcta-component-rendered-above-the-calculator-is-visible-when-the-user-opens-the-app-in-the-live-view-i-e-after-tapping-clicking-live-matching-what-is-shown-in-local-preview",
+      "title": "Fix the Live deployment/UI so that the WhatsApp-style \"Join our team\" CTA card (the `JoinTeamCTA` component rendered above the calculator) is visible when the user opens the app in the Live view (i.e., after tapping/clicking Live), matching what is shown in local preview.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-user-visible-fallback-verification-indicator-in-the-ui-if-the-cta-fails-to-render-e-g-an-error-boundary-message-in-english-so-missing-cta-issues-are-detectable-in-live-deployments",
+      "title": "Add a simple, user-visible fallback/verification indicator in the UI if the CTA fails to render (e.g., an error boundary message in English) so missing CTA issues are detectable in Live deployments.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Ensure the expected content/item appears when the user taps the Live view/tab",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Ensure JoinTeamCTA appears in Live view when tapped",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
